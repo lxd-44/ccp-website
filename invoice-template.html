@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice - Calm Connected Parenting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F5F1EB;
+            --sage: #6B7D5A;
+            --sage-light: #8A9E76;
+            --terracotta: #C17B62;
+            --brown: #7D5A48;
+            --brown-light: #9A7A68;
+            --off-white: #F8F5F0;
+            --peach: #E8D4C4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--brown);
+            line-height: 1.6;
+        }
+
+        .invoice-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(125, 90, 72, 0.1);
+        }
+
+        /* Header */
+        .invoice-header {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--sage-light) 100%);
+            padding: 40px;
+            color: white;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        .brand-name {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .invoice-title {
+            text-align: right;
+        }
+
+        .invoice-title h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .invoice-number {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        /* Body */
+        .invoice-body {
+            padding: 40px;
+        }
+
+        /* Info Row */
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--cream);
+        }
+
+        .info-block h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--sage);
+            margin-bottom: 12px;
+        }
+
+        .info-block p {
+            font-size: 0.9375rem;
+            color: var(--brown);
+            margin-bottom: 4px;
+        }
+
+        .info-block .highlight {
+            font-weight: 600;
+            color: var(--brown);
+        }
+
+        /* Dates Row */
+        .dates-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .date-block {
+            background: var(--off-white);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .date-block .label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--brown-light);
+            margin-bottom: 8px;
+        }
+
+        .date-block .value {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--brown);
+        }
+
+        /* Items Table */
+        .items-section {
+            margin-bottom: 40px;
+        }
+
+        .items-section h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 16px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .items-table th {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--brown-light);
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--cream);
+        }
+
+        .items-table th:last-child {
+            text-align: right;
+        }
+
+        .items-table td {
+            padding: 20px 16px;
+            border-bottom: 1px solid var(--cream);
+            vertical-align: top;
+        }
+
+        .items-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 4px;
+        }
+
+        .item-description {
+            font-size: 0.875rem;
+            color: var(--brown-light);
+        }
+
+        /* Totals */
+        .totals-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .totals-box {
+            width: 280px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--cream);
+        }
+
+        .total-row .label {
+            color: var(--brown-light);
+        }
+
+        .total-row .value {
+            font-weight: 600;
+            color: var(--brown);
+        }
+
+        .total-row.grand-total {
+            border-bottom: none;
+            background: var(--sage);
+            margin: 16px -16px 0;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .total-row.grand-total .label {
+            font-family: 'Libre Baskerville', serif;
+            font-weight: 700;
+            color: white;
+        }
+
+        .total-row.grand-total .value {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Payment Details */
+        .payment-section {
+            background: var(--off-white);
+            padding: 32px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .payment-section h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 16px;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .payment-item .label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--brown-light);
+            margin-bottom: 4px;
+        }
+
+        .payment-item .value {
+            font-weight: 600;
+            color: var(--brown);
+        }
+
+        /* Notes */
+        .notes-section {
+            padding: 24px;
+            background: var(--cream);
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+
+        .notes-section h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--sage);
+            margin-bottom: 8px;
+        }
+
+        .notes-section p {
+            font-size: 0.875rem;
+            color: var(--brown-light);
+        }
+
+        /* Footer */
+        .invoice-footer {
+            text-align: center;
+            padding: 32px 40px;
+            background: var(--off-white);
+            border-top: 1px solid var(--cream);
+        }
+
+        .footer-message {
+            font-family: 'Libre Baskerville', serif;
+            font-style: italic;
+            color: var(--sage);
+            margin-bottom: 16px;
+        }
+
+        .footer-contact {
+            font-size: 0.875rem;
+            color: var(--brown-light);
+        }
+
+        .footer-contact a {
+            color: var(--terracotta);
+            text-decoration: none;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            .invoice-container {
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .invoice-header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .total-row.grand-total {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Editable fields highlight */
+        [contenteditable="true"]:hover {
+            background: rgba(107, 125, 90, 0.1);
+            border-radius: 4px;
+            cursor: text;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: 2px solid var(--sage);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invoice-container">
+        <!-- Header -->
+        <header class="invoice-header">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <span class="brand-name">Calm Connected Parenting</span>
+                </div>
+                <div class="invoice-title">
+                    <h1>Invoice</h1>
+                    <p class="invoice-number">#<span contenteditable="true">CCP-2026-001</span></p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="invoice-body">
+            <!-- Info Row -->
+            <div class="info-row">
+                <div class="info-block">
+                    <h3>From</h3>
+                    <p class="highlight">Calm Connected Parenting</p>
+                    <p>Lisa & Helen</p>
+                    <p>Perth, Western Suburbs</p>
+                    <p>calmconnectedparenting@outlook.com</p>
+                    <p>ABN: <span contenteditable="true">XX XXX XXX XXX</span></p>
+                </div>
+                <div class="info-block">
+                    <h3>Bill To</h3>
+                    <p class="highlight" contenteditable="true">Client Name</p>
+                    <p contenteditable="true">Address Line 1</p>
+                    <p contenteditable="true">City, State Postcode</p>
+                    <p contenteditable="true">client@email.com</p>
+                </div>
+            </div>
+
+            <!-- Dates Row -->
+            <div class="dates-row">
+                <div class="date-block">
+                    <p class="label">Invoice Date</p>
+                    <p class="value" contenteditable="true">01/02/2026</p>
+                </div>
+                <div class="date-block">
+                    <p class="label">Due Date</p>
+                    <p class="value" contenteditable="true">15/02/2026</p>
+                </div>
+                <div class="date-block">
+                    <p class="label">Session Date</p>
+                    <p class="value" contenteditable="true">28/01/2026</p>
+                </div>
+            </div>
+
+            <!-- Items -->
+            <div class="items-section">
+                <h3>Services</h3>
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Qty</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <p class="item-name" contenteditable="true">Individual Consultation (60 min)</p>
+                                <p class="item-description" contenteditable="true">Initial consultation - sleep support assessment and strategy development</p>
+                            </td>
+                            <td contenteditable="true">1</td>
+                            <td contenteditable="true">$150.00</td>
+                            <td contenteditable="true">$150.00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p class="item-name" contenteditable="true">Follow-up Session (30 min)</p>
+                                <p class="item-description" contenteditable="true">Progress check-in and strategy adjustment</p>
+                            </td>
+                            <td contenteditable="true">1</td>
+                            <td contenteditable="true">$80.00</td>
+                            <td contenteditable="true">$80.00</td>
+                        </tr>
+                        <!-- Add more rows as needed -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Totals -->
+            <div class="totals-section">
+                <div class="totals-box">
+                    <div class="total-row">
+                        <span class="label">Subtotal</span>
+                        <span class="value" contenteditable="true">$230.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span class="label">GST (if applicable)</span>
+                        <span class="value" contenteditable="true">$0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span class="label">Total Due</span>
+                        <span class="value" contenteditable="true">$230.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="payment-section">
+                <h3>Payment Details</h3>
+                <div class="payment-grid">
+                    <div class="payment-item">
+                        <p class="label">Bank</p>
+                        <p class="value" contenteditable="true">Commonwealth Bank</p>
+                    </div>
+                    <div class="payment-item">
+                        <p class="label">Account Name</p>
+                        <p class="value" contenteditable="true">Calm Connected Parenting</p>
+                    </div>
+                    <div class="payment-item">
+                        <p class="label">BSB</p>
+                        <p class="value" contenteditable="true">XXX-XXX</p>
+                    </div>
+                    <div class="payment-item">
+                        <p class="label">Account Number</p>
+                        <p class="value" contenteditable="true">XXXX XXXX</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="notes-section">
+                <h3>Notes</h3>
+                <p contenteditable="true">Thank you for trusting us to support your family. Payment is due within 14 days of invoice date. Please include your invoice number as the payment reference. If you have any questions, please don't hesitate to get in touch.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="invoice-footer">
+            <p class="footer-message">"Calm parents raise connected children"</p>
+            <p class="footer-contact">
+                <a href="mailto:calmconnectedparenting@outlook.com">calmconnectedparenting@outlook.com</a> | Perth, Western Australia
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>

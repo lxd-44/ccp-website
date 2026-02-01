@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Calm Connected Parenting</title>
+    <meta name="description" content="Evidence-based parenting support services including Circle of Security, sleep support, emotional regulation, and family consultations. Perth and online across Australia.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F5F1EB',
+                        'cream-dark': '#EDE7DD',
+                        sage: '#6B7D5A',
+                        'sage-light': '#8A9E76',
+                        'sage-dark': '#5A6B4A',
+                        terracotta: '#C17B62',
+                        'terracotta-dark': '#A86952',
+                        teal: '#3D6B62',
+                        brown: '#7D5A48',
+                        'brown-light': '#9A7A68',
+                        'off-white': '#F8F5F0',
+                        peach: '#E8D4C4',
+                    },
+                    fontFamily: {
+                        display: ['Libre Baskerville', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { transition: background-color 0.3s ease, border-color 0.3s ease; }
+
+        .blob-1 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(107, 125, 90, 0.15) 0%, rgba(138, 158, 118, 0.1) 100%);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: blobFloat 20s ease-in-out infinite;
+        }
+        .blob-2 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(193, 123, 98, 0.12) 0%, rgba(232, 212, 196, 0.15) 100%);
+            border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+            animation: blobFloat 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes blobFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(30px, -30px) rotate(10deg) scale(1.05); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg) scale(0.95); }
+        }
+
+        .glass-card {
+            background: rgba(248, 245, 240, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(125, 90, 72, 0.1);
+        }
+
+        .soft-shadow {
+            box-shadow: 0 10px 40px rgba(125, 90, 72, 0.08), 0 2px 10px rgba(125, 90, 72, 0.04);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .mobile-menu.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-section {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-section:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="bg-cream text-brown">
+
+    <!-- Decorative blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="blob-1" style="top: -5%; right: -10%;"></div>
+        <div class="blob-2" style="top: 40%; left: -8%;"></div>
+        <div class="blob-1" style="bottom: 10%; right: 5%; width: 250px; height: 250px;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cream/90 backdrop-blur-md border-b border-brown/5">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-sage rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-cream" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-lg text-brown">Calm Connected Parenting</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="nav-link font-body font-medium text-sm text-brown hover:text-sage transition-colors">Home</a>
+                    <a href="services.html" class="nav-link font-body font-medium text-sm text-sage">Services</a>
+                    <a href="about.html" class="nav-link font-body font-medium text-sm text-brown hover:text-sage transition-colors">About</a>
+                    <a href="contact.html" class="nav-link font-body font-medium text-sm text-brown hover:text-sage transition-colors">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="contact.html" class="hidden sm:inline-flex btn-primary items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white font-body font-semibold text-sm px-5 py-2.5 rounded-full transition-colors">
+                        Book Consultation
+                    </a>
+
+                    <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-full flex items-center justify-center hover:bg-sage/10 transition-colors" aria-label="Open menu">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-50 md:hidden">
+        <div class="absolute inset-0 bg-cream/98 backdrop-blur-xl">
+            <div class="flex flex-col h-full p-6">
+                <div class="flex justify-end">
+                    <button id="mobile-menu-close" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-sage/10 transition-colors" aria-label="Close menu">
+                        <svg class="w-6 h-6 text-brown" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <nav class="flex-1 flex flex-col items-center justify-center gap-8">
+                    <a href="index.html" class="font-display text-3xl text-brown hover:text-sage transition-colors">Home</a>
+                    <a href="services.html" class="font-display text-3xl text-sage">Services</a>
+                    <a href="about.html" class="font-display text-3xl text-brown hover:text-sage transition-colors">About</a>
+                    <a href="contact.html" class="font-display text-3xl text-brown hover:text-sage transition-colors">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-28 pb-20">
+
+        <!-- Header -->
+        <section class="max-w-6xl mx-auto px-6 lg:px-8 mb-20">
+            <div class="text-center">
+                <p class="font-body font-medium text-sm tracking-wide uppercase text-terracotta mb-3 animate-fade-up">
+                    How We Can Help
+                </p>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl text-brown mb-6 animate-fade-up delay-100">
+                    Our Services
+                </h1>
+                <p class="font-body text-lg text-brown-light max-w-2xl mx-auto animate-fade-up delay-200">
+                    Every family is unique. We offer tailored support to meet you where you are, from newborn sleep to teenage challenges.
+                </p>
+            </div>
+        </section>
+
+        <!-- Circle of Security -->
+        <section id="circle-of-security" class="py-16 lg:py-24">
+            <div class="max-w-6xl mx-auto px-6 lg:px-8">
+                <div class="service-section glass-card soft-shadow rounded-3xl p-8 lg:p-12 animate-on-scroll">
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <div class="w-16 h-16 bg-sage/20 rounded-2xl flex items-center justify-center mb-6">
+                                <svg class="w-8 h-8 text-sage" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                                </svg>
+                            </div>
+                            <h2 class="font-display text-3xl lg:text-4xl text-brown mb-4">Circle of Security</h2>
+                            <p class="font-body text-brown-light leading-relaxed mb-6">
+                                The Circle of Security is an internationally recognised, evidence-based program that helps parents understand their child's emotional needs and build a secure attachment relationship.
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">8-week program (individual or group)</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Understand your child's attachment needs</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Learn to be a secure base for exploration</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Private, confidential, small group settings</span>
+                                </li>
+                            </ul>
+                            <a href="contact.html" class="inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-cream font-body font-semibold px-6 py-3 rounded-full transition-colors">
+                                Enquire about Circle of Security
+                            </a>
+                        </div>
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-peach">
+                            <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=600&q=80" alt="Parent child connection" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Individual Consultations -->
+        <section id="consultations" class="py-16 lg:py-24 bg-off-white">
+            <div class="max-w-6xl mx-auto px-6 lg:px-8">
+                <div class="service-section glass-card soft-shadow rounded-3xl p-8 lg:p-12 animate-on-scroll">
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div class="order-2 lg:order-1 aspect-square rounded-2xl overflow-hidden bg-peach">
+                            <img src="https://images.unsplash.com/photo-1491013516836-7db643ee125a?w=600&q=80" alt="Family consultation" class="w-full h-full object-cover">
+                        </div>
+                        <div class="order-1 lg:order-2">
+                            <div class="w-16 h-16 bg-terracotta/20 rounded-2xl flex items-center justify-center mb-6">
+                                <svg class="w-8 h-8 text-terracotta" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+                                </svg>
+                            </div>
+                            <h2 class="font-display text-3xl lg:text-4xl text-brown mb-4">Individual Consultations</h2>
+                            <p class="font-body text-brown-light leading-relaxed mb-6">
+                                One-on-one sessions tailored to your family's specific needs. Whether you're dealing with sleep challenges, behaviour concerns, or just need some guidance, we're here to help.
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-terracotta mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">60-90 minute sessions</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-terracotta mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Face-to-face or online via Zoom</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-terracotta mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Personalised strategies and resources</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-terracotta mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Follow-up support available</span>
+                                </li>
+                            </ul>
+                            <a href="contact.html" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-cream font-body font-semibold px-6 py-3 rounded-full transition-colors">
+                                Book a consultation
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sleep Support -->
+        <section id="sleep" class="py-16 lg:py-24">
+            <div class="max-w-6xl mx-auto px-6 lg:px-8">
+                <div class="service-section glass-card soft-shadow rounded-3xl p-8 lg:p-12 animate-on-scroll">
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <div class="w-16 h-16 bg-teal/20 rounded-2xl flex items-center justify-center mb-6">
+                                <svg class="w-8 h-8 text-teal" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                                </svg>
+                            </div>
+                            <h2 class="font-display text-3xl lg:text-4xl text-brown mb-4">Sleep Support</h2>
+                            <p class="font-body text-brown-light leading-relaxed mb-6">
+                                Tired of being tired? We offer gentle, responsive sleep support that respects your child's developmental needs and your family's values. No cry-it-out methods here.
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-teal mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Babies, toddlers, and school-age children</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-teal mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Gentle, attachment-friendly approaches</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-teal mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Settling, night waking, early rising</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-teal mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Realistic expectations, not rigid schedules</span>
+                                </li>
+                            </ul>
+                            <a href="contact.html" class="inline-flex items-center gap-2 bg-teal hover:opacity-90 text-cream font-body font-semibold px-6 py-3 rounded-full transition-colors">
+                                Get sleep support
+                            </a>
+                        </div>
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-peach">
+                            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Peaceful sleep" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emotional Regulation & Behaviour -->
+        <section id="behaviour" class="py-16 lg:py-24 bg-off-white">
+            <div class="max-w-6xl mx-auto px-6 lg:px-8">
+                <div class="service-section glass-card soft-shadow rounded-3xl p-8 lg:p-12 animate-on-scroll">
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div class="order-2 lg:order-1 aspect-square rounded-2xl overflow-hidden bg-peach">
+                            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&q=80" alt="Child emotional support" class="w-full h-full object-cover">
+                        </div>
+                        <div class="order-1 lg:order-2">
+                            <div class="w-16 h-16 bg-sage/20 rounded-2xl flex items-center justify-center mb-6">
+                                <svg class="w-8 h-8 text-sage" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
+                                </svg>
+                            </div>
+                            <h2 class="font-display text-3xl lg:text-4xl text-brown mb-4">Emotional Regulation & Behaviour</h2>
+                            <p class="font-body text-brown-light leading-relaxed mb-6">
+                                Tantrums, meltdowns, anxiety, aggression—big emotions are a normal part of childhood. We'll help you understand what's driving the behaviour and respond in ways that build connection, not conflict.
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Understanding the "why" behind behaviour</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Co-regulation strategies for parents</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Anxiety, anger, and big feelings</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Setting limits with empathy</span>
+                                </li>
+                            </ul>
+                            <a href="contact.html" class="inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-cream font-body font-semibold px-6 py-3 rounded-full transition-colors">
+                                Get behaviour support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pre-Teen & Teen Support -->
+        <section id="teens" class="py-16 lg:py-24">
+            <div class="max-w-6xl mx-auto px-6 lg:px-8">
+                <div class="service-section glass-card soft-shadow rounded-3xl p-8 lg:p-12 animate-on-scroll">
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <div class="w-16 h-16 bg-terracotta/20 rounded-2xl flex items-center justify-center mb-6">
+                                <svg class="w-8 h-8 text-terracotta" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                                </svg>
+                            </div>
+                            <h2 class="font-display text-3xl lg:text-4xl text-brown mb-4">Pre-Teen & Teen Support</h2>
+                            <p class="font-body text-brown-light leading-relaxed mb-6">
+                                The teenage years can be challenging for the whole family. We help you navigate this stage with strategies that maintain connection while allowing appropriate independence.
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-terracotta mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Communication that actually works</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-terracotta mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Setting boundaries with mutual respect</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-terracotta mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Screen time, social media, and technology</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-terracotta mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="font-body text-brown-light text-sm">Staying connected during the pull for independence</span>
+                                </li>
+                            </ul>
+                            <a href="contact.html" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-cream font-body font-semibold px-6 py-3 rounded-full transition-colors">
+                                Get teen support
+                            </a>
+                        </div>
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-peach">
+                            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600&q=80" alt="Teen connection" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 lg:py-24">
+            <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+                <div class="glass-card soft-shadow rounded-3xl p-10 lg:p-16 animate-on-scroll">
+                    <h2 class="font-display text-3xl sm:text-4xl text-brown mb-4">
+                        Not Sure Where to Start?
+                    </h2>
+                    <p class="font-body text-lg text-brown-light mb-8 max-w-xl mx-auto">
+                        Book a free 15-minute consultation and we'll help you work out what kind of support would be most helpful for your family.
+                    </p>
+                    <a href="contact.html" class="btn-primary inline-flex items-center gap-3 bg-terracotta hover:bg-terracotta-dark text-white font-body font-semibold text-lg px-10 py-5 rounded-full transition-colors">
+                        Book Free Consultation
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brown py-16">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-sage rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-cream" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-bold text-lg text-cream">Calm Connected Parenting</span>
+                    </div>
+                    <p class="font-body text-peach text-sm leading-relaxed max-w-sm">
+                        Supporting your parenting journey with evidence-based strategies and genuine warmth.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-cream mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="services.html" class="font-body text-peach text-sm hover:text-cream transition-colors">Services</a></li>
+                        <li><a href="about.html" class="font-body text-peach text-sm hover:text-cream transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="font-body text-peach text-sm hover:text-cream transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-cream mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-sage mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                            </svg>
+                            <a href="mailto:calmconnectedparenting@outlook.com" class="font-body text-peach text-sm hover:text-cream transition-colors">calmconnectedparenting@outlook.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-cream/10">
+                <p class="font-body text-peach/70 text-sm text-center">
+                    &copy; 2026 Calm Connected Parenting. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

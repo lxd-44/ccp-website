@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Calm Connected Parenting</title>
+    <meta name="description" content="Book a consultation or get in touch with Calm Connected Parenting. Supporting families in Perth and across Australia.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F5F1EB',
+                        'cream-dark': '#EDE7DD',
+                        sage: '#6B7D5A',
+                        'sage-light': '#8A9E76',
+                        'sage-dark': '#5A6B4A',
+                        terracotta: '#C17B62',
+                        'terracotta-dark': '#A86952',
+                        teal: '#3D6B62',
+                        brown: '#7D5A48',
+                        'brown-light': '#9A7A68',
+                        'off-white': '#F8F5F0',
+                        peach: '#E8D4C4',
+                    },
+                    fontFamily: {
+                        display: ['Libre Baskerville', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { transition: background-color 0.3s ease, border-color 0.3s ease; }
+
+        .blob-1 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(107, 125, 90, 0.15) 0%, rgba(138, 158, 118, 0.1) 100%);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: blobFloat 20s ease-in-out infinite;
+        }
+        .blob-2 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(193, 123, 98, 0.12) 0%, rgba(232, 212, 196, 0.15) 100%);
+            border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+            animation: blobFloat 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes blobFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(30px, -30px) rotate(10deg) scale(1.05); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg) scale(0.95); }
+        }
+
+        .glass-card {
+            background: rgba(248, 245, 240, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(125, 90, 72, 0.1);
+        }
+
+        .soft-shadow {
+            box-shadow: 0 10px 40px rgba(125, 90, 72, 0.08), 0 2px 10px rgba(125, 90, 72, 0.04);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .mobile-menu.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Form Styles */
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(248, 245, 240, 0.9);
+            border: 2px solid transparent;
+            border-radius: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: #7D5A48;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #6B7D5A;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(107, 125, 90, 0.1);
+        }
+        .form-input::placeholder {
+            color: #9A7A68;
+            opacity: 0.7;
+        }
+
+        /* Service Selection Cards */
+        .service-option {
+            padding: 1rem;
+            background: rgba(248, 245, 240, 0.6);
+            border: 2px solid transparent;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .service-option:hover {
+            background: rgba(248, 245, 240, 0.9);
+            transform: translateY(-2px);
+        }
+        .service-option.selected {
+            border-color: #6B7D5A;
+            background: rgba(107, 125, 90, 0.1);
+        }
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="bg-cream text-brown">
+
+    <!-- Decorative blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="blob-1" style="top: 10%; right: -10%;"></div>
+        <div class="blob-2" style="bottom: 10%; left: -5%;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cream/90 backdrop-blur-md border-b border-brown/5">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-sage rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-cream" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-lg text-brown">Calm Connected Parenting</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="nav-link font-body font-medium text-sm text-brown hover:text-sage transition-colors">Home</a>
+                    <a href="services.html" class="nav-link font-body font-medium text-sm text-brown hover:text-sage transition-colors">Services</a>
+                    <a href="about.html" class="nav-link font-body font-medium text-sm text-brown hover:text-sage transition-colors">About</a>
+                    <a href="contact.html" class="nav-link font-body font-medium text-sm text-sage">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="contact.html" class="hidden sm:inline-flex btn-primary items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white font-body font-semibold text-sm px-5 py-2.5 rounded-full transition-colors">
+                        Book Consultation
+                    </a>
+
+                    <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-full flex items-center justify-center hover:bg-sage/10 transition-colors" aria-label="Open menu">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-50 md:hidden">
+        <div class="absolute inset-0 bg-cream/98 backdrop-blur-xl">
+            <div class="flex flex-col h-full p-6">
+                <div class="flex justify-end">
+                    <button id="mobile-menu-close" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-sage/10 transition-colors" aria-label="Close menu">
+                        <svg class="w-6 h-6 text-brown" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <nav class="flex-1 flex flex-col items-center justify-center gap-8">
+                    <a href="index.html" class="font-display text-3xl text-brown hover:text-sage transition-colors">Home</a>
+                    <a href="services.html" class="font-display text-3xl text-brown hover:text-sage transition-colors">Services</a>
+                    <a href="about.html" class="font-display text-3xl text-brown hover:text-sage transition-colors">About</a>
+                    <a href="contact.html" class="font-display text-3xl text-sage">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-28 pb-20">
+
+        <!-- Header -->
+        <section class="max-w-6xl mx-auto px-6 lg:px-8 mb-16">
+            <div class="text-center">
+                <p class="font-body font-medium text-sm tracking-wide uppercase text-terracotta mb-3 animate-fade-up">
+                    Get In Touch
+                </p>
+                <h1 class="font-display text-4xl sm:text-5xl text-brown mb-4 animate-fade-up delay-100">
+                    Let's Start the Conversation
+                </h1>
+                <p class="font-body text-lg text-brown-light max-w-2xl mx-auto animate-fade-up delay-200">
+                    Book a free 15-minute consultation or send us a message. We'd love to hear about your family.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-5 gap-12">
+
+                <!-- Contact Info -->
+                <div class="lg:col-span-2 animate-fade-up delay-100">
+                    <div class="glass-card soft-shadow rounded-3xl p-8 mb-8">
+                        <h2 class="font-display font-bold text-xl text-brown mb-6">Contact Details</h2>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-sage/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-sage" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-brown mb-1">Email</h3>
+                                    <a href="mailto:calmconnectedparenting@outlook.com" class="font-body text-sage hover:text-sage-dark transition-colors text-sm">
+                                        calmconnectedparenting@outlook.com
+                                    </a>
+                                    <p class="font-body text-brown-light text-xs mt-1">We respond within 24-48 hours</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-terracotta/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-terracotta" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-brown mb-1">Location</h3>
+                                    <p class="font-body text-brown-light text-sm">Perth, Western Suburbs</p>
+                                    <p class="font-body text-brown-light text-xs mt-1">Face-to-face & online sessions</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-teal/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-teal" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-brown mb-1">Availability</h3>
+                                    <p class="font-body text-brown-light text-sm">Monday - Friday</p>
+                                    <p class="font-body text-brown-light text-xs mt-1">Flexible scheduling available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What to Expect -->
+                    <div class="glass-card soft-shadow rounded-3xl p-8">
+                        <h2 class="font-display font-bold text-xl text-brown mb-4">What to Expect</h2>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="font-body text-brown-light text-sm">Free 15-minute initial consultation</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="font-body text-brown-light text-sm">No-judgment, supportive approach</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="font-body text-brown-light text-sm">Personalised recommendations</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="font-body text-brown-light text-sm">Everything discussed is confidential</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Intake Form -->
+                <div class="lg:col-span-3 animate-fade-up delay-200">
+                    <div class="glass-card soft-shadow rounded-3xl p-8 lg:p-10">
+                        <h2 class="font-display font-bold text-2xl text-brown mb-2">Book a Consultation</h2>
+                        <p class="font-body text-brown-light mb-8">Tell us a bit about your family and we'll be in touch.</p>
+
+                        <form name="intake" method="POST" data-netlify="true" class="space-y-6">
+                            <input type="hidden" name="form-name" value="intake">
+
+                            <!-- Name -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="firstName" class="block font-body font-medium text-sm text-brown mb-2">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required class="form-input" placeholder="Your first name">
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block font-body font-medium text-sm text-brown mb-2">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required class="form-input" placeholder="Your last name">
+                                </div>
+                            </div>
+
+                            <!-- Contact -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="email" class="block font-body font-medium text-sm text-brown mb-2">Email *</label>
+                                    <input type="email" id="email" name="email" required class="form-input" placeholder="your@email.com">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block font-body font-medium text-sm text-brown mb-2">Phone</label>
+                                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="0400 000 000">
+                                </div>
+                            </div>
+
+                            <!-- Children Ages -->
+                            <div>
+                                <label for="childrenAges" class="block font-body font-medium text-sm text-brown mb-2">Age(s) of your child/children *</label>
+                                <input type="text" id="childrenAges" name="childrenAges" required class="form-input" placeholder="e.g., 3 years, 6 years">
+                            </div>
+
+                            <!-- Service Interest -->
+                            <div>
+                                <label class="block font-body font-medium text-sm text-brown mb-3">What are you seeking support with?</label>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <label class="service-option flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="services" value="sleep" class="w-5 h-5 text-sage rounded border-brown/30 focus:ring-sage">
+                                        <span class="font-body text-sm text-brown">Sleep support</span>
+                                    </label>
+                                    <label class="service-option flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="services" value="behaviour" class="w-5 h-5 text-sage rounded border-brown/30 focus:ring-sage">
+                                        <span class="font-body text-sm text-brown">Behaviour / emotional regulation</span>
+                                    </label>
+                                    <label class="service-option flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="services" value="circle-of-security" class="w-5 h-5 text-sage rounded border-brown/30 focus:ring-sage">
+                                        <span class="font-body text-sm text-brown">Circle of Security course</span>
+                                    </label>
+                                    <label class="service-option flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="services" value="teen" class="w-5 h-5 text-sage rounded border-brown/30 focus:ring-sage">
+                                        <span class="font-body text-sm text-brown">Pre-teen / teen support</span>
+                                    </label>
+                                    <label class="service-option flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="services" value="general" class="w-5 h-5 text-sage rounded border-brown/30 focus:ring-sage">
+                                        <span class="font-body text-sm text-brown">General parenting support</span>
+                                    </label>
+                                    <label class="service-option flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="services" value="other" class="w-5 h-5 text-sage rounded border-brown/30 focus:ring-sage">
+                                        <span class="font-body text-sm text-brown">Other / not sure</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Session Preference -->
+                            <div>
+                                <label for="sessionType" class="block font-body font-medium text-sm text-brown mb-2">Session preference</label>
+                                <select id="sessionType" name="sessionType" class="form-input">
+                                    <option value="">Select preference...</option>
+                                    <option value="face-to-face">Face-to-face (Perth Western Suburbs)</option>
+                                    <option value="online">Online (Zoom)</option>
+                                    <option value="either">Either is fine</option>
+                                </select>
+                            </div>
+
+                            <!-- Message -->
+                            <div>
+                                <label for="message" class="block font-body font-medium text-sm text-brown mb-2">Tell us more about your situation</label>
+                                <textarea id="message" name="message" rows="4" class="form-input resize-none" placeholder="What's going on? What would you like help with? Any other details you'd like to share..."></textarea>
+                            </div>
+
+                            <!-- How did you hear -->
+                            <div>
+                                <label for="referral" class="block font-body font-medium text-sm text-brown mb-2">How did you hear about us?</label>
+                                <select id="referral" name="referral" class="form-input">
+                                    <option value="">Select...</option>
+                                    <option value="google">Google search</option>
+                                    <option value="social">Social media</option>
+                                    <option value="friend">Friend or family</option>
+                                    <option value="health-professional">Health professional referral</option>
+                                    <option value="school">School / childcare</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" class="btn-primary w-full flex items-center justify-center gap-3 bg-terracotta hover:bg-terracotta-dark text-white font-body font-semibold text-lg py-4 rounded-full transition-colors">
+                                Send Enquiry
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                                </svg>
+                            </button>
+
+                            <p class="font-body text-xs text-brown-light text-center">
+                                Your information is kept confidential and will never be shared.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brown py-16">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-sage rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-cream" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-bold text-lg text-cream">Calm Connected Parenting</span>
+                    </div>
+                    <p class="font-body text-peach text-sm leading-relaxed max-w-sm">
+                        Supporting your parenting journey with evidence-based strategies and genuine warmth.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-cream mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="services.html" class="font-body text-peach text-sm hover:text-cream transition-colors">Services</a></li>
+                        <li><a href="about.html" class="font-body text-peach text-sm hover:text-cream transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="font-body text-peach text-sm hover:text-cream transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-cream mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-sage mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                            </svg>
+                            <a href="mailto:calmconnectedparenting@outlook.com" class="font-body text-peach text-sm hover:text-cream transition-colors">calmconnectedparenting@outlook.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-cream/10">
+                <p class="font-body text-peach/70 text-sm text-center">
+                    &copy; 2026 Calm Connected Parenting. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Service option selection visual feedback
+        document.querySelectorAll('.service-option input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                this.closest('.service-option').classList.toggle('selected', this.checked);
+            });
+        });
+    </script>
+
+</body>
+</html>
